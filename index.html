@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty H — Beauty & Everything Good</title>
+  <style>
+    :root {
+      --cream:#FEF2F2;
+      --pink: #FBCFE8;
+      --pink-dark: #EC4899;
+      --ink: #BE185D;
+      --sage: #831843;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      background: rgba(247, 242, 237, .96);
+      border-bottom: 1px solid rgba(47, 41, 39, .08);
+      position: absolute;
+      width: 100%;
+      z-index: 10;
+    }
+    .brand { font-size: 26px; letter-spacing: 5px; }
+    nav { display: flex; gap: 28px; font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 1.5px; }
+    nav a { padding: 8px 0; border-bottom: 1px solid transparent; }
+    nav a:hover, nav a.active { border-color: var(--pink-dark); }
+
+    .hero {
+      min-height: 720px;
+      display: grid;
+      grid-template-columns: 48% 52%;
+      align-items: center;
+      padding-top: 88px;
+    }
+    .hero-copy { padding: 70px 10% 70px 14%; }
+    .eyebrow {
+      color: var(--pink-dark);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(52px, 6vw, 86px); line-height: .95; margin: 0 0 28px; font-weight: normal; }
+    h1 em { color: var(--pink-dark); font-weight: normal; }
+    .hero-copy p { max-width: 480px; line-height: 1.8; font-family: Arial, sans-serif; color: #625b58; }
+    .actions { display: flex; gap: 14px; margin-top: 36px; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      padding: 0 24px;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      transition: .25s ease;
+    }
+    .button:hover { background: var(--pink-dark); transform: translateY(-2px); }
+    .button.outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+    .button.outline:hover { background: var(--ink); color: var(--white); }
+
+    .hero-image {
+      height: 632px;
+      margin: 88px 7% 0 0;
+      border-radius: 220px 220px 12px 12px;
+      background:
+        linear-gradient(145deg, rgba(217,166,161,.15), rgba(125,139,120,.15)),
+        url(images/landing\ page.jpg) center/cover;
+    }
+
+    .services { padding: 110px 7%; background: var(--white); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 42px; }
+    h2 { font-size: clamp(38px, 5vw, 58px); margin: 0; font-weight: normal; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { border: 1px solid #e8dfd8; padding: 38px 34px; min-height: 230px; transition: .25s ease; }
+    .card:hover { background: var(--cream); transform: translateY(-5px); }
+    .number { color: var(--pink-dark); font-family: Arial, sans-serif; font-size: 12px; }
+    .card h3 { font-size: 28px; margin: 42px 0 10px; font-weight: normal; }
+    .card p { font-family: Arial, sans-serif; color: #756d69; line-height: 1.6; }
+
+    footer { display: flex; justify-content: space-between; padding: 28px 7%; background: var(--ink); color: #ddd2cc; font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 1px; }
+
+    @media (max-width: 800px) {
+      header { height: 72px; }
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 72px; }
+      .hero-copy { padding: 70px 8% 45px; }
+      .hero-image { height: 430px; margin: 0 8% 60px; }
+      .cards { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html" aria-label="Beauty H home">BEAUTY H</a>
+    <nav aria-label="Main navigation">
+      <a class="active" href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="services.html">SERVICES</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Beauty &amp; self-care</div>
+        <h1>Feel beautiful,<br><em>naturally.</em></h1>
+        <p>Personalized beauty rituals designed to help you feel confident, restored, and completely yourself.</p>
+        <div class="actions">
+          <a class="button" href="booking.html">BOOK A VISIT</a>
+          <a class="button outline" href="services.html">EXPLORE SERVICES</a>
+        </div>
+      </div>
+      <div class="hero-image" role="img" aria-label="Elegant beauty and spa portrait"></div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Our specialties</div>
+          <h2>Made for you</h2>
+        </div>
+        <a class="button outline" href="services.html">VIEW ALL</a>
+      </div>
+      <div class="cards">
+        <a class="card" href="services.html#facials">
+          <span class="number">01</span>
+          <h3>Facials &amp; Skin</h3>
+          <p>Restorative treatments tailored to your skin and your glow.</p>
+        </a>
+        <a class="card" href="services.html#makeup">
+          <span class="number">02</span>
+          <h3>Beauty Makeup</h3>
+          <p>Effortless looks for everyday confidence and special moments.</p>
+        </a>
+        <a class="card" href="services.html#wellness">
+          <span class="number">03</span>
+          <h3>Relaxation</h3>
+          <p>Calming rituals that bring balance back to body and mind.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 BEAUTY H</span>
+    <a href="contact.html">GET IN TOUCH →</a>
+  </footer>
+</body>
+</html>
