@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FEF2F2">
+  <meta name="description" content="Get to know Beauty H: thoughtful beauty and self-care, personalized around you.">
+  <title>About Us | Beauty H</title>
+  <style>
+    :root {
+      --cream: #FEF2F2;
+      --pink: #FBCFE8;
+      --pink-dark: #EC4899;
+      --ink: #BE185D;
+      --sage: #831843;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      background: var(--white);
+      border-bottom: 1px solid var(--pink);
+    }
+    .brand { color: var(--sage); font-size: 26px; letter-spacing: 5px; }
+    nav {
+      display: flex;
+      gap: 28px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+    nav a { padding: 8px 0; border-bottom: 1px solid transparent; }
+    nav a:hover, nav a[aria-current="page"] { border-color: var(--pink-dark); }
+
+    .hero {
+      min-height: 380px;
+      display: grid;
+      place-items: center;
+      padding: 64px 20px;
+      background: var(--pink);
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--sage);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--sage);
+      font-size: clamp(54px, 8vw, 88px);
+      font-weight: normal;
+      line-height: .98;
+    }
+    h1 em { color: var(--pink-dark); font-weight: normal; }
+    .hero p:last-child {
+      max-width: 550px;
+      margin: 22px auto 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    main { width: min(1120px, 86%); margin: 0 auto; }
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 8%;
+      padding: 100px 0;
+    }
+    .story-image {
+      min-height: 480px;
+      background: url("images/rituals.jpg") center/cover;
+      border-radius: 220px 220px 12px 12px;
+    }
+    .story-copy { max-width: 490px; }
+    h2 {
+      margin: 0 0 22px;
+      color: var(--sage);
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: normal;
+      line-height: 1.08;
+    }
+    .story-copy p, .values-intro {
+      color: #625b58;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+    .values {
+      margin: 0 -8.1%;
+      padding: 82px 8.1% 92px;
+      background: var(--white);
+    }
+    .values-intro { max-width: 560px; margin: 0 0 36px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .value-card { min-height: 205px; padding: 28px; border: 1px solid #f1dce6; }
+    .value-number {
+      color: var(--pink-dark);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+    .value-card h3 { margin: 30px 0 10px; color: var(--sage); font-size: 25px; font-weight: normal; }
+    .value-card p { margin: 0; color: #625b58; font-family: Arial, sans-serif; line-height: 1.7; }
+
+    .visit {
+      padding: 84px 20px 92px;
+      text-align: center;
+    }
+    .visit h2 { margin-bottom: 14px; }
+    .visit p {
+      max-width: 510px;
+      margin: 0 auto 28px;
+      color: #625b58;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      background: var(--ink);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      transition: .2s ease;
+    }
+    .button:hover { background: var(--pink-dark); transform: translateY(-2px); }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 28px 7%;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 800px) {
+      header { min-height: 72px; padding: 0 6%; }
+      nav { gap: 14px; }
+      nav a:not([aria-current="page"]):not(:last-child) { display: none; }
+      .hero { min-height: 330px; }
+      main { width: calc(100% - 40px); }
+      .story { grid-template-columns: 1fr; gap: 36px; padding: 62px 0; }
+      .story-image { min-height: 400px; grid-row: 2; }
+      .values { margin: 0 -20px; padding: 62px 20px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .value-card { min-height: 0; }
+      .value-card h3 { margin-top: 20px; }
+      .visit { padding: 62px 0; }
+      footer { gap: 14px; flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html" aria-label="Beauty H home">BEAUTY H</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a href="about.html" aria-current="page">ABOUT</a>
+      <a href="services.html">SERVICES</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="Contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">A little about us</p>
+      <h1 id="page-title">Beauty, with <em>intention.</em></h1>
+      <p>We believe caring for yourself should feel personal, peaceful, and entirely your own.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="story" aria-labelledby="story-title">
+      <div class="story-image" role="img" aria-label="A calm, thoughtful self-care ritual"></div>
+      <div class="story-copy">
+        <p class="eyebrow">The Beauty H approach</p>
+        <h2 id="story-title">Care that starts with you</h2>
+        <p>Beauty H is a welcoming space for beauty and self-care. We take time to understand what helps you feel your best, then shape each visit around your needs, preferences, and comfort.</p>
+        <p>From a restorative moment for your skin to a little time to unwind, our goal is simple: help you leave feeling refreshed, cared for, and more like yourself.</p>
+      </div>
+    </section>
+
+    <section class="values" aria-labelledby="values-title">
+      <p class="eyebrow">What matters to us</p>
+      <h2 id="values-title">A feel-good kind of beauty</h2>
+      <p class="values-intro">The best beauty experience is one that feels right for you. These are the ideas we bring to every visit.</p>
+      <div class="values-grid">
+        <article class="value-card">
+          <span class="value-number">01 / PERSONAL</span>
+          <h3>Made for you</h3>
+          <p>We listen first and tailor each treatment to your goals and comfort.</p>
+        </article>
+        <article class="value-card">
+          <span class="value-number">02 / THOUGHTFUL</span>
+          <h3>Time to recharge</h3>
+          <p>Every detail is considered to make your time with us feel calm and unrushed.</p>
+        </article>
+        <article class="value-card">
+          <span class="value-number">03 / YOURS</span>
+          <h3>Confidence, naturally</h3>
+          <p>Our approach celebrates what makes you feel confident, comfortable, and yourself.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="visit-title">
+      <p class="eyebrow">Your moment starts here</p>
+      <h2 id="visit-title">We'd love to welcome you</h2>
+      <p>Explore our treatments and find a little time just for you.</p>
+      <a class="button" href="Booking.html">BOOK A VISIT</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 BEAUTY H</span>
+    <a href="Contact.html">GET IN TOUCH →</a>
+  </footer>
+</body>
+</html>

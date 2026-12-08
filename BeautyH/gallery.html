@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FEF2F2">
+  <title>Gallery | Beauty H</title>
+  <style>
+    :root {
+      --cream:#FEF2F2;
+      --pink:#FBCFE8;
+      --pink-dark:#EC4899;
+      --ink:#BE185D;
+      --sage:#831843;
+      --white:#fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      background: var(--white);
+      border-bottom: 1px solid var(--pink);
+    }
+    .brand {
+      font-size: 26px;
+      letter-spacing: 5px;
+    }
+    nav {
+      display: flex;
+      gap: 28px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+    nav a {
+      padding: 8px 0;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover,
+    nav a.active {
+      border-color: var(--pink-dark);
+    }
+
+    .hero {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      padding: 70px 20px;
+      text-align: center;
+      background: var(--pink);
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--sage);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--sage);
+      font-size: clamp(58px, 9vw, 96px);
+      line-height: 0.95;
+      font-weight: normal;
+    }
+    h1 em {
+      color: var(--pink-dark);
+      font-weight: normal;
+    }
+    .hero p {
+      max-width: 520px;
+      margin: 24px auto 0;
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    main {
+      width: min(1120px, 86%);
+      margin: 70px auto 90px;
+    }
+    .gallery-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    h2 {
+      margin: 0;
+      color: var(--sage);
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: normal;
+    }
+    .gallery-heading a {
+      padding: 12px 18px;
+      border: 1px solid var(--ink);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+    .gallery-heading a:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 240px;
+      gap: 18px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--pink);
+      background: var(--white);
+    }
+    .gallery-item.featured {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+    .gallery-item:nth-child(2),
+    .gallery-item:nth-child(3) {
+      grid-column: span 5;
+    }
+    .gallery-item:nth-child(4) {
+      grid-column: span 4;
+    }
+    .gallery-item:nth-child(5) {
+      grid-column: span 8;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .gallery-item.featured img {
+      object-position: center 35%;
+    }
+    .gallery-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .gallery-caption strong {
+      font-size: 22px;
+      font-weight: normal;
+    }
+    .gallery-caption span {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .pink-panel,
+    .dark-panel,
+    .sage-panel {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+    }
+    .pink-panel { background: var(--pink); color: var(--sage); }
+    .dark-panel { background: var(--ink); color: var(--white); }
+    .sage-panel { background: var(--sage); color: var(--pink); }
+    .panel-text {
+      max-width: 280px;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.15;
+    }
+    .panel-number {
+      display: block;
+      margin-bottom: 16px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 28px 7%;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        height: 72px;
+        padding: 0 6%;
+      }
+      nav {
+        gap: 14px;
+      }
+      nav a:not(.active):not(:last-child) {
+        display: none;
+      }
+      .hero {
+        min-height: 330px;
+      }
+      main {
+        width: calc(100% - 32px);
+        margin: 48px auto 60px;
+      }
+      .gallery-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 300px;
+      }
+      .gallery-item.featured,
+      .gallery-item:nth-child(2),
+      .gallery-item:nth-child(3),
+      .gallery-item:nth-child(4),
+      .gallery-item:nth-child(5) {
+        grid-column: 1;
+        grid-row: span 1;
+      }
+      .gallery-item.featured {
+        min-height: 420px;
+      }
+      footer {
+        gap: 16px;
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html" aria-label="Beauty H home">BEAUTY H</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a href="services.html">SERVICES</a>
+      <a class="active" href="gallery.html" aria-current="page">GALLERY</a>
+      <a href="Contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Beauty in every detail</p>
+      <h1 id="page-title">Our <em>gallery</em></h1>
+      <p>A glimpse into the calm, confidence, and care found at Beauty H.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="gallery-heading">
+      <div>
+        <p class="eyebrow">Moments of beauty</p>
+        <h2>Our collection</h2>
+      </div>
+      <a href="index.html">← BACK TO HOME</a>
+    </div>
+
+    <div class="gallery-grid">
+      <article class="gallery-item featured">
+        <img src="images/spa.jpg" alt="A relaxing spa treatment experience">
+        <div class="gallery-caption">
+          <strong>Rest &amp; renewal</strong>
+          <span>01 / Spa</span>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <img src="images/Pink Skincare Aesthetic.jpg" alt="Pink skincare aesthetic">
+        <div class="gallery-caption">
+          <strong>Natural glow</strong>
+          <span>02 / Skin</span>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <img src="images/pink makeup collection.jpg" alt="Pink makeup collection">
+        <div class="gallery-caption">
+          <strong>Beauty that feels like you</strong>
+          <span>03 / Makeup</span>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <img src="images/calm.jpg" alt="A peaceful beauty and wellness moment">
+        <div class="gallery-caption">
+          <strong>Take a moment</strong>
+          <span>04 / Calm</span>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <img src="images/rituals.jpg" alt="Beauty self-care ritual">
+        <div class="gallery-caption">
+          <strong>Personal treatments</strong>
+          <span>05 / Ritual</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 BEAUTY H</span>
+    <a href="Contact.html">GET IN TOUCH →</a>
+  </footer>
+</body>
+</html>

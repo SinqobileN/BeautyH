@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FEF2F2">
+  <meta name="description" content="Explore personalized facials, manicures, massage, and beauty treatments at Beauty H.">
+  <title>Services | Beauty H</title>
+  <style>
+    :root {
+      --cream: #FEF2F2;
+      --pink: #FBCFE8;
+      --pink-dark: #EC4899;
+      --ink: #BE185D;
+      --sage: #831843;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      background: var(--white);
+      border-bottom: 1px solid var(--pink);
+    }
+    .brand { color: var(--sage); font-size: 26px; letter-spacing: 5px; }
+    nav {
+      display: flex;
+      gap: 28px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+    nav a { padding: 8px 0; border-bottom: 1px solid transparent; }
+    nav a:hover, nav a[aria-current="page"] { border-color: var(--pink-dark); }
+
+    .hero {
+      min-height: 370px;
+      display: grid;
+      place-items: center;
+      padding: 64px 20px;
+      background: var(--pink);
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--sage);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--sage);
+      font-size: clamp(54px, 8vw, 88px);
+      font-weight: normal;
+      line-height: .98;
+    }
+    h1 em { color: var(--pink-dark); font-weight: normal; }
+    .hero p:last-child {
+      max-width: 550px;
+      margin: 22px auto 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    main { width: min(1120px, 86%); margin: 0 auto; }
+    .intro { padding: 76px 0 38px; }
+    h2 {
+      margin: 0;
+      color: var(--sage);
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: normal;
+    }
+    .intro p:last-child {
+      max-width: 600px;
+      margin: 16px 0 0;
+      color: #625b58;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+    .service-section { padding: 34px 0 46px; scroll-margin-top: 24px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+    .section-heading .eyebrow { margin-bottom: 10px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid #f1dce6;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(131, 24, 67, .1); }
+    .service-image { height: 210px; background-position: center; background-size: cover; }
+    .service-card:nth-child(1) .service-image { background-image: url("images/Pink Skincare Aesthetic.jpg"); }
+    .service-card:nth-child(2) .service-image { background-image: url("images/rituals.jpg"); }
+    .service-card:nth-child(3) .service-image { background-image: url("images/pink makeup collection.jpg"); }
+    #makeup .service-card:nth-child(1) .service-image { background-image: url("images/pink makeup collection.jpg"); }
+    #makeup .service-card:nth-child(2) .service-image { background-image: url("images/calm.jpg"); }
+    #wellness .service-card:nth-child(1) .service-image { background-image: url("images/spa.jpg"); }
+    #wellness .service-card:nth-child(2) .service-image { background-image: url("images/calm.jpg"); }
+    .service-content { padding: 24px; }
+    .service-content h3 { margin: 0 0 10px; color: var(--sage); font-size: 25px; font-weight: normal; }
+    .service-content p { min-height: 48px; margin: 0; color: #625b58; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.7; }
+    .service-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #f1dce6;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+    .price { color: var(--pink-dark); font-weight: 700; }
+    .book-link { color: var(--sage); text-decoration: underline; text-underline-offset: 3px; }
+    .service-section + .service-section { border-top: 1px solid #f1dce6; }
+    .booking-cta {
+      margin: 46px 0 86px;
+      padding: 54px 24px;
+      background: var(--sage);
+      color: var(--white);
+      text-align: center;
+    }
+    .booking-cta .eyebrow { color: var(--pink); }
+    .booking-cta h2 { color: var(--white); }
+    .booking-cta p {
+      max-width: 500px;
+      margin: 14px auto 24px;
+      color: var(--pink);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      background: var(--white);
+      color: var(--sage);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      transition: .2s ease;
+    }
+    .button:hover { background: var(--pink); transform: translateY(-2px); }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 28px 7%;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 800px) {
+      header { min-height: 72px; padding: 0 6%; }
+      nav { gap: 14px; }
+      nav a:not([aria-current="page"]):not(:last-child) { display: none; }
+      .hero { min-height: 320px; }
+      main { width: calc(100% - 40px); }
+      .intro { padding-top: 56px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .booking-cta { margin: 32px 0 56px; }
+      footer { gap: 14px; flex-direction: column; align-items: center; }
+    }
+    @media (max-width: 560px) {
+      .service-grid { grid-template-columns: 1fr; }
+      .service-image { height: 230px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .service-content p { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html" aria-label="Beauty H home">BEAUTY H</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="services.html" aria-current="page">SERVICES</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="Contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Thoughtful care, just for you</p>
+      <h1 id="page-title">Our <em>services</em></h1>
+      <p>Find your feel-good ritual, from skin and beauty treatments to a moment of calm.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro" aria-labelledby="treatments-title">
+      <p class="eyebrow">Explore the menu</p>
+      <h2 id="treatments-title">A little time for you</h2>
+      <p>Choose a treatment to get started. Not sure what suits you? Get in touch and we can help you find the right fit.</p>
+    </section>
+
+    <section class="service-section" id="facials" aria-labelledby="facials-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Skin &amp; glow</p>
+          <h2 id="facials-title">Facials</h2>
+        </div>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-image" role="img" aria-label="Skincare products for a signature facial"></div>
+          <div class="service-content">
+            <h3>Signature Facial</h3>
+            <p>A refreshing facial to care for your skin and bring out your natural glow.</p>
+            <div class="service-meta"><span class="price">R85</span><a class="book-link" href="Booking.html">Book this service</a></div>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="service-image" role="img" aria-label="A relaxing skincare ritual"></div>
+          <div class="service-content">
+            <h3>Hydrating Facial</h3>
+            <p>A nourishing, moisture-focused treatment for soft, comfortable-feeling skin.</p>
+            <div class="service-meta"><span class="price">R110</span><a class="book-link" href="Booking.html">Book this service</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="service-section" id="makeup" aria-labelledby="makeup-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Little finishing touches</p>
+          <h2 id="makeup-title">Nails &amp; beauty</h2>
+        </div>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-image" role="img" aria-label="Beauty products for a manicure"></div>
+          <div class="service-content">
+            <h3>Classic Manicure</h3>
+            <p>A simple, polished nail refresh for an everyday feel-good moment.</p>
+            <div class="service-meta"><span class="price">R45</span><a class="book-link" href="Booking.html">Book this service</a></div>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="service-image" role="img" aria-label="A calm and considered beauty treatment"></div>
+          <div class="service-content">
+            <h3>Gel Manicure</h3>
+            <p>A neat, glossy manicure for a little extra polish.</p>
+            <div class="service-meta"><span class="price">R55</span><a class="book-link" href="Booking.html">Book this service</a></div>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="service-image" role="img" aria-label="A collection of makeup and beauty products"></div>
+          <div class="service-content">
+            <h3>Brow &amp; Lash</h3>
+            <p>A finishing touch to frame your features and bring out your natural look.</p>
+            <div class="service-meta"><span class="price">R65</span><a class="book-link" href="Booking.html">Book this service</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="service-section" id="wellness" aria-labelledby="wellness-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Pause &amp; unwind</p>
+          <h2 id="wellness-title">Relaxation</h2>
+        </div>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-image" role="img" aria-label="A peaceful spa setting"></div>
+          <div class="service-content">
+            <h3>Relaxing Massage</h3>
+            <p>Set aside a little time to slow down and enjoy a soothing reset.</p>
+            <div class="service-meta"><span class="price">R95</span><a class="book-link" href="Booking.html">Book this service</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="booking-cta" aria-labelledby="booking-title">
+      <p class="eyebrow">Your time, your way</p>
+      <h2 id="booking-title">Ready for a little reset?</h2>
+      <p>Choose your treatment and request a visit. We look forward to welcoming you.</p>
+      <a class="button" href="Booking.html">BOOK AN APPOINTMENT</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 BEAUTY H</span>
+    <a href="Contact.html">GET IN TOUCH →</a>
+  </footer>
+</body>
+</html>

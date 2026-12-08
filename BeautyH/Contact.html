@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#FEF2F2">
+	<title>Contact Us | Beauty H</title>
+	<style>
+		:root {
+			--cream: #FEF2F2;
+			--pink: #FBCFE8;
+			--pink-dark: #EC4899;
+			--ink: #831843;
+			--sage: #BE185D;
+			--white: #fff;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			background: var(--cream);
+			color: var(--ink);
+			font-family: "Segoe UI", Arial, sans-serif;
+			line-height: 1.6;
+		}
+		a { color: inherit; }
+		.site-header {
+			background: var(--white);
+			border-bottom: 1px solid var(--pink);
+		}
+		.nav-wrap {
+			width: min(1120px, calc(100% - 40px));
+			min-height: 76px;
+			margin: 0 auto;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+		}
+		.brand {
+			color: var(--sage);
+			font-family: Georgia, serif;
+			font-size: 1.7rem;
+			font-weight: 700;
+			letter-spacing: 0.04em;
+			text-decoration: none;
+		}
+		.nav-links { display: flex; align-items: center; gap: 28px; }
+		.nav-links a {
+			color: var(--ink);
+			font-size: 0.95rem;
+			text-decoration: none;
+		}
+		.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--pink-dark); }
+		.nav-links .home-link {
+			padding: 9px 16px;
+			border: 1px solid var(--pink-dark);
+			border-radius: 999px;
+			color: var(--sage);
+		}
+		.hero {
+			padding: 76px 20px 70px;
+			background: var(--pink);
+			text-align: center;
+		}
+		.eyebrow {
+			margin: 0 0 12px;
+			color: var(--sage);
+			font-size: 0.78rem;
+			font-weight: 700;
+			letter-spacing: 0.18em;
+			text-transform: uppercase;
+		}
+		h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+		h1 { margin: 0; color: var(--sage); font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.1; }
+		.hero p:last-child { max-width: 570px; margin: 18px auto 0; color: var(--ink); }
+		main { width: min(1040px, calc(100% - 40px)); margin: -30px auto 80px; position: relative; }
+		.contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; border: 1px solid var(--pink); border-radius: 18px; overflow: hidden; }
+		.contact-info { padding: 42px; background: var(--sage); color: var(--white); }
+		.contact-info h2 { margin: 0 0 12px; font-size: 2rem; }
+		.contact-info > p { margin: 0 0 34px; color: var(--pink); }
+		.detail { margin: 24px 0; }
+		.detail strong { display: block; margin-bottom: 4px; color: var(--pink); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+		.detail a { color: var(--white); text-decoration: none; }
+		.detail a:hover { text-decoration: underline; }
+		.contact-form { padding: 42px; background: var(--white); }
+		.contact-form h2 { margin: 0 0 6px; color: var(--sage); font-size: 2rem; }
+		.form-intro { margin: 0 0 26px; color: var(--ink); }
+		.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+		label { display: block; margin-bottom: 15px; color: var(--ink); font-size: 0.9rem; font-weight: 600; }
+		input, select, textarea {
+			display: block;
+			width: 100%;
+			margin-top: 7px;
+			padding: 12px 13px;
+			border: 1px solid var(--pink);
+			border-radius: 8px;
+			background: var(--white);
+			color: var(--ink);
+			font: inherit;
+		}
+		input:focus, select:focus, textarea:focus { outline: 2px solid var(--pink-dark); border-color: var(--ink); }
+		textarea { min-height: 130px; resize: vertical; }
+		button {
+			border: 0;
+			border-radius: 999px;
+			padding: 13px 24px;
+			background: var(--pink-dark);
+			color: var(--white);
+			cursor: pointer;
+			font: inherit;
+			font-weight: 700;
+		}
+		button:hover { background: var(--ink); }
+		.form-note { margin: 12px 0 0; color: var(--ink); font-size: 0.8rem; }
+		footer { padding: 24px 20px; border-top: 1px solid var(--pink); color: var(--ink); text-align: center; font-size: 0.88rem; }
+		footer a { color: var(--sage); text-decoration: none; }
+		@media (max-width: 700px) {
+			.nav-wrap { width: min(100% - 32px, 1120px); min-height: 68px; }
+			.nav-links { gap: 14px; }
+			.nav-links a:not(.home-link) { display: none; }
+			.hero { padding: 58px 20px 62px; }
+			main { width: min(100% - 28px, 1040px); margin-bottom: 48px; }
+			.contact-grid { grid-template-columns: 1fr; }
+			.contact-info, .contact-form { padding: 30px 24px; }
+		}
+		@media (max-width: 430px) { .form-row { grid-template-columns: 1fr; gap: 0; } }
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<nav class="nav-wrap" aria-label="Main navigation">
+			<a class="brand" href="index.html">Beauty H</a>
+			<div class="nav-links">
+				<a class="home-link" href="index.html">Home</a>
+				<a href="#contact-form" aria-current="page">Contact</a>
+			</div>
+		</nav>
+	</header>
+
+	<section class="hero" aria-labelledby="page-title">
+		<p class="eyebrow">We'd love to hear from you</p>
+		<h1 id="page-title">Get in touch</h1>
+		<p>Questions about our beauty services or products? Send us a message and our team will be happy to help.</p>
+	</section>
+
+	<main>
+		<div class="contact-grid">
+			<aside class="contact-info" aria-labelledby="contact-details-title">
+				<h2 id="contact-details-title">Contact details</h2>
+				<p>Reach out and let us help you find your next favorite.</p>
+				<div class="detail">
+					<strong>Email</strong>
+					<a href="mailto:letstalk@beautyh.com">letstalk@beautyh.com</a>
+				</div>
+				<div class="detail">
+					<strong>Phone</strong>
+					<a href="tel:+15550142024">+27 123456789</a>
+				</div>
+				<div class="detail">
+					<strong>Hours</strong>
+					<span>Monday–Friday, 9:00 AM–5:00 PM</span>
+				</div>
+			</aside>
+
+			<section class="contact-form" id="contact-form" aria-labelledby="form-title">
+				<h2 id="form-title">Send us a message</h2>
+				<p class="form-intro">Fill out the form below and we'll get back to you soon.</p>
+				<form action="mailto:letstalk@beautyh.com" method="post" enctype="text/plain">
+					<div class="form-row">
+						<label for="name">Your name
+							<input id="name" name="name" type="text" autocomplete="name" required>
+						</label>
+						<label for="email">Email address
+							<input id="email" name="email" type="email" autocomplete="email" required>
+						</label>
+					</div>
+					<label for="subject">Subject
+						<select id="subject" name="subject" required>
+							<option value="" disabled selected>Select a topic</option>
+							<option>Products</option>
+							<option>Appointments</option>
+							<option>Orders and shipping</option>
+							<option>Other</option>
+						</select>
+					</label>
+					<label for="message">Message
+						<textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+					</label>
+					<button type="submit">Send message</button>
+					<p class="form-note">Your email app will open to send your message.</p>
+				</form>
+			</section>
+		</div>
+	</main>
+
+	<footer>© 2025 Beauty H · <a href="index.html">Back to home</a></footer>
+</body>
+</html>
